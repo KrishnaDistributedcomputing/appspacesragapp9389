@@ -8,6 +8,8 @@ from fastapi.middleware.cors import CORSMiddleware
 import os, uuid
 import requests
 
+from azure_mcp_server import router as azure_mcp_router
+
 #
 ##
 ### Configuration
@@ -16,6 +18,7 @@ QDRANT_PORT = os.environ['QDRANT_PORT']
 qdrant_client = QdrantClient(host=QDRANT_HOST, port=QDRANT_PORT)
 
 app = FastAPI()
+app.include_router(azure_mcp_router)
 
 # app.add_middleware(
 #     CORSMiddleware,
